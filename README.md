@@ -7,6 +7,11 @@
 > This project is nearly entirely AI-generated (Claude Code, Anthropic with custom model GLM-5.3).
 > The human contribution was direction, hardware setup and testing.
 
+> [!NOTE]
+> Při vývoji byl STB na Android 10, těsně po přechodu STB na Android.
+> Novější verze OS můžou být nekompatibilní, pokud se tak stane, otevřete issue.
+> During development, the STB was on Android 10, specifically right after migration to Android.
+> Newer OS versions could be incompatible, if that's the case, please open an issue.
 [English version](#Installation)
 
 Postup, jak na set-top-boxu SmartLabs SML-5442TW (Amlogic S905D, O2 TV)
