@@ -132,3 +132,26 @@ ${loadaddr}=0x1080000   aml_autoscript + uImage payload
 - `amlwrite.py <file> <addr>` — RAM writer (pyamlboot writeLargeMemory).
 - `install-autoboot.sh` — run from booted Armbian; CRC-verifies then
   patches the stock env (see above).
+
+## OS updates and the boot chain (and how the kit survives them)
+
+Armbian's `armbian-bsp-cli-aml-s9xx-box-current` package ships its own
+`/boot/aml_autoscript`, `emmc_autoscript`, `s905_autoscript` and per-SoC
+`u-boot-s905*` blobs. On every upgrade of that package, dpkg deploys them
+straight onto the FAT boot partition, silently overwriting the kit's
+`aml_autoscript` — the box then falls through to booting Android, while
+the rest of the chain (uboot.uimg, extlinux.conf, new kernel) is intact
+and kernel updates themselves are harmless (the chain is kernel-version
+agnostic).
+
+`kit/bootkit-protect.sh` (run once after first boot) fixes this with:
+
+- **dpkg diversions** for `/boot/aml_autoscript`, `/boot/emmc_autoscript`
+  and `/boot/s905_autoscript`: package upgrades now write to
+  `*.armbian` names and never touch our files;
+- canonical copies of the kit files in `/usr/local/share/sml5442tw-bootkit/`;
+- a repair hook (`/usr/local/sbin/sml5442tw-repair-boot`) wired into
+  `apt.conf.d` (DPkg::Post-Invoke), `/etc/kernel/postinst.d/` and
+  `/etc/initramfs/post-update.d/` that verifies `aml_autoscript` /
+  `uboot.uimg`, regenerates `extlinux.conf` with the live root UUID and
+  the SML-5442TW DTB, and removes the stock autoscript dead weight.

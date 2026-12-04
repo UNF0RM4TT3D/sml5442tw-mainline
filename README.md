@@ -56,6 +56,21 @@ Skript CRC-kontrolovaně zapíše `bootcmd` (SD karta první, Android jako
 záloha) do prostředí zaváděče. Pozor: **tovární reset v Androidu tuto
 úpravu smaže** — recept s tlačítkem ale funguje vždy, na jakémkoli stavu.
 
+## Důležité: ochrana proti aktualizacím
+
+Balík `armbian-bsp-cli-aml-s9xx-box-current` obsahuje vlastní
+`/boot/aml_autoscript` a **při každém aktualizačním upgradu přepíše ten
+náš** — box pak po aktualizaci zase bootoval Android. Proto hned po
+prvním nabootování spusťte jednou:
+
+```sh
+sh /boot/bootkit-protect.sh
+```
+
+Skript nainstaluje dpkg-diverty (aktualizace balíku už náš soubor
+nepřepíše), záložní kopie boot souborů a opravný háček, který po každé
+aktualizaci (apt/jádro/initramfs) řetězec zkontroluje a případně obnoví.
+
 ## Řešení problémů
 
 - **Box nabootuje Android** — držte tlačítko déle; orientační signál je
@@ -115,6 +130,21 @@ It CRC-verifies and writes `bootcmd` (SD card first, Android as fallback)
 into the bootloader environment. Note: **an Android factory reset wipes this
 hook** — the button recipe always works regardless.
 
+## Important: survive OS updates
+
+The `armbian-bsp-cli-aml-s9xx-box-current` package ships its own
+`/boot/aml_autoscript` and **overwrites ours on every package upgrade** —
+without protection the box falls back to Android after an update. So run
+once, right after the first boot:
+
+```sh
+sh /boot/bootkit-protect.sh
+```
+
+It installs dpkg diversions (package upgrades can no longer overwrite our
+files), canonical backup copies, and a repair hook that verifies and
+restores the chain after every apt / kernel / initramfs update.
+
 ## Troubleshooting
 
 - **Box boots Android** — hold the button longer; the orange flashing of
@@ -152,7 +182,8 @@ and build script; `kit/` carries the prebuilt artifacts.
 - `build-sd.sh` — download Armbian aml-s9xx-box image + patch → SD image
 - `patch-image.sh` — patch any Armbian aml-s9xx-box image (generic)
 - `kit/` — `aml_autoscript` (+ source), `uboot.uimg` (prebuilt mainline
-  U-Boot payload), `install-autoboot.sh`
+  U-Boot payload), `install-autoboot.sh`, `bootkit-protect.sh` (survive
+  OS updates)
 - `uboot/` — U-Boot patch, board defconfig, dtsi, `build.sh` (rebuild from
   source; needs an aarch64 cross toolchain and `mkimage`)
 - `tools/` — `amlcmd.py` (U-Boot shell over the stock USB burn protocol),

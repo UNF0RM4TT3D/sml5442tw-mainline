@@ -22,7 +22,7 @@ IN=${1:?usage: patch-image.sh <input.img|img.xz> [output.img]}
 OUT=${2:-$(dirname "$IN")/sml5442tw-sdboot-$(basename "${IN%.xz}" .img).img}
 
 [ -f "$IN" ] || { echo "no such input: $IN"; exit 1; }
-for f in "$KIT/aml_autoscript" "$KIT/uboot.uimg" "$KIT/install-autoboot.sh"; do
+for f in "$KIT/aml_autoscript" "$KIT/uboot.uimg" "$KIT/install-autoboot.sh" "$KIT/bootkit-protect.sh"; do
   [ -f "$f" ] || { echo "missing kit file: $f"; exit 1; }
 done
 
@@ -74,6 +74,7 @@ mcopy -o $M "$KIT/aml_autoscript"       ::/aml_autoscript
 mcopy -o $M "$KIT/uboot.uimg"           ::/uboot.uimg
 mcopy -o $M "$TMP/extlinux.conf"        ::/extlinux/extlinux.conf
 mcopy -o $M "$KIT/install-autoboot.sh"  ::/install-autoboot.sh
+mcopy -o $M "$KIT/bootkit-protect.sh"   ::/bootkit-protect.sh
 
 # remove stock Amlogic autoscripts (wrong for this locked U-Boot)
 for f in emmc_autoscript s905_autoscript u-boot.ext; do
