@@ -1,10 +1,10 @@
-# SML-5442TW (O2 / SmartLabs) — mainline Linux z SD karty
+# SML-5442TW (O2 / SmartLabs) — SD card mainline Linux
 
 > [!NOTE]
 > **Upozornění / Disclaimer:** Tento projekt je téměř výhradně výsledkem
-> generativní AI (Claude Code, Anthropic). Lidský podíl spočívá v zadání,
-> fyzickém zapojení a testování hardware.
-> This project is nearly entirely AI-generated (Claude Code, Anthropic).
+> generativní AI (Claude Code, Anthropic s vlastím modelem GLM-5.3).
+> Lidský podíl spočívá v zadání, fyzickém zapojení a testování hardwaru.
+> This project is nearly entirely AI-generated (Claude Code, Anthropic with custom model GLM-5.3).
 > The human contribution was direction, hardware setup and testing.
 
 Postup, jak na set-top-boxu SmartLabs SML-5442TW (Amlogic S905D, O2 TV)
