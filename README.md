@@ -7,7 +7,7 @@
 > This project is nearly entirely AI-generated (Claude Code, Anthropic with custom model GLM-5.3).
 > The human contribution was direction, hardware setup and testing.
 
-[English version](##Installation)
+[English version](#Installation)
 
 Postup, jak na set-top-boxu SmartLabs SML-5442TW (Amlogic S905D, O2 TV)
 spustit mainline Linux (Armbian, jádro 6.18/7.3) z SD karty — **bez zápisu
