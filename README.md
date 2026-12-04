@@ -1,5 +1,12 @@
 # SML-5442TW (O2 / SmartLabs) — mainline Linux z SD karty
 
+> [!NOTE]
+> **Upozornění / Disclaimer:** Tento projekt je téměř výhradně výsledkem
+> generativní AI (Claude Code, Anthropic). Lidský podíl spočívá v zadání,
+> fyzickém zapojení a testování hardware.
+> This project is nearly entirely AI-generated (Claude Code, Anthropic).
+> The human contribution was direction, hardware setup and testing.
+
 Postup, jak na set-top-boxu SmartLabs SML-5442TW (Amlogic S905D, O2 TV)
 spustit mainline Linux (Armbian, jádro 6.18/7.3) z SD karty — **bez zápisu
 do eMMC, bez UART, bez USB A-A kabelu**. Zaváděcí řetězec na eMMC zůstává
@@ -149,3 +156,15 @@ and build script; `kit/` carries the prebuilt artifacts.
 - `tools/` — `amlcmd.py` (U-Boot shell over the stock USB burn protocol),
   `amlwrite.py` (RAM writer over the same protocol; needs `pyamlboot`)
 - `docs/findings.md` — full reverse-engineering notes
+
+## Licence
+
+Unless stated otherwise, this repository's original content is licensed
+**GPL-3.0-or-later** (see `LICENSE`). Exceptions and inherited licences:
+
+- `uboot/` and `kit/uboot.uimg` — derived from upstream **U-Boot**
+  (**GPL-2.0-or-later**); redistributed under the same terms (which also
+  permits GPLv3). `uboot/build.sh` reproduces the shipped binary from the
+  pinned upstream tree.
+- `tools/amlwrite.py` depends on **pyamlboot** at runtime
+  (Apache-2.0 OR MIT, GPLv3-compatible).

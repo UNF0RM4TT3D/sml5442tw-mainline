@@ -1,4 +1,6 @@
 #!/bin/sh
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Install the SD-first auto-boot hook on an O2 SmartLabs SML-5442TW (Android 10 layout).
 # Run from the booted Armbian on the SD card, as root.
 # Patches stock U-Boot env (eMMC raw sector 2531328) so EVERY power-up tries the

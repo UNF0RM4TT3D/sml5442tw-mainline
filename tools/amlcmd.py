@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Client for the Amlogic v2_burning (optimus) USB protocol served by u-boot.
 
 Usage: amlcmd.py <command> [...]   -- each arg is one u-boot command; reply printed

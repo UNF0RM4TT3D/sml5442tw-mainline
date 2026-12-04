@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Write a file to the RAM of an Amlogic box sitting in the stock U-Boot's
 USB burn mode (v2_burning/optimus, served over the WorldCup gadget
 1b8e:c003 with DDR already initialized), using the AM_REQ_WR_LARGE_MEM

@@ -1,4 +1,6 @@
 #!/bin/bash
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Build an SML-5442TW (Amlogic S905D, O2/SmartLabs) SD-boot image from any
 # Armbian aml-s9xx-box image (current/edge, minimal/server).
 #

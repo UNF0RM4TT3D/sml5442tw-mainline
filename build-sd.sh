@@ -1,4 +1,6 @@
 #!/bin/bash
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Fetch an official Armbian aml-s9xx-box image and build the SML-5442TW
 # SD-boot image from it.
 #
