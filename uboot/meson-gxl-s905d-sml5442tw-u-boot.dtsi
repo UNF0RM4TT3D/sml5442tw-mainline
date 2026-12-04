@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * SmartLabs SML-5442TW — shares the P23x-Q20x reference design.
+ */
+
+#include "meson-gxl-u-boot.dtsi"

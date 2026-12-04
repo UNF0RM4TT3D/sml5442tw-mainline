@@ -1,0 +1,29 @@
+diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+index 93a0c663..857bc279 100644
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
+@@ -863,6 +863,7 @@ config ARCH_OMAP2PLUS
+ config ARCH_MESON
+ 	bool "Amlogic Meson"
+ 	select GPIO_EXTRA_HEADER
++	select LINUX_KERNEL_IMAGE_HEADER
+ 	imply DISTRO_DEFAULTS
+ 	imply DM_RNG
+ 	help
+diff --git a/arch/arm/mach-meson/Kconfig b/arch/arm/mach-meson/Kconfig
+index 91d1e834..94bc7a92 100644
+--- a/arch/arm/mach-meson/Kconfig
++++ b/arch/arm/mach-meson/Kconfig
+@@ -1,5 +1,12 @@
+ if ARCH_MESON
+ 
++config LNX_KRNL_IMG_TEXT_OFFSET_BASE
++	hex
++	default 0x00000000
++	help
++	  Meson DRAM starts at address 0; the kernel image header TEXT_OFFSET
++	  then equals CONFIG_TEXT_BASE.
++
+ config MESON64_COMMON
+ 	bool
+ 	select ARM64
